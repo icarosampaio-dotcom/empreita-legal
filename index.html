@@ -250,42 +250,72 @@ const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
                  impedindo o profissional de receber quase tudo e abandonar no acabamento. */
 const REFORCO = 1.7; // fator de majoração do peso dos acabamentos críticos inclusos
 const SERVICOS = [
-  { id:'alvenaria', nome:'Alvenaria de vedação', emoji:'🧱', un:'m²', matUnit:48, moUnit:42,
+  { id:'alvenaria', nome:'Alvenaria de vedação', emoji:'🧱', un:'m²', matUnit:48, moUnit:42, prodDia:10,
     etapas:[ {nm:'Marcação e 1ª fiada', pz:20}, {nm:'Elevação das fiadas', pz:45} ],
     acab:[ {nm:'Vergas e contravergas', pz:12}, {nm:'Encunhamento e aperto', pz:13}, {nm:'Requadro e amarração de vãos', pz:10} ]},
-  { id:'chapisco', nome:'Chapisco', emoji:'🪨', un:'m²', matUnit:4, moUnit:6,
+  { id:'chapisco', nome:'Chapisco', emoji:'🪨', un:'m²', matUnit:4, moUnit:6, prodDia:40,
     etapas:[ {nm:'Preparo e limpeza da base', pz:30}, {nm:'Aplicação do chapisco', pz:55} ],
     acab:[ {nm:'Pontos de difícil acesso e arremates', pz:15} ]},
-  { id:'reboco', nome:'Reboco / massa única', emoji:'🧰', un:'m²', matUnit:16, moUnit:32,
+  { id:'reboco', nome:'Reboco / massa única', emoji:'🧰', un:'m²', matUnit:16, moUnit:32, prodDia:12,
     etapas:[ {nm:'Taliscas e mestras (nível)', pz:18}, {nm:'Aplicação da massa', pz:40}, {nm:'Sarrafeamento e desempeno', pz:20} ],
     acab:[ {nm:'Requadro de vãos (portas/janelas)', pz:12}, {nm:'Quinas vivas / cantoneiras', pz:6}, {nm:'Acabamento (feltro) e limpeza', pz:8} ]},
-  { id:'contrapiso', nome:'Contrapiso', emoji:'🟫', un:'m²', matUnit:28, moUnit:26,
+  { id:'contrapiso', nome:'Contrapiso', emoji:'🟫', un:'m²', matUnit:28, moUnit:26, prodDia:25,
     etapas:[ {nm:'Preparo e limpeza da base', pz:15}, {nm:'Mestras de nível', pz:18}, {nm:'Lançamento e sarrafeamento', pz:42} ],
     acab:[ {nm:'Caimentos em áreas molhadas (boxe)', pz:13}, {nm:'Arremates em ralos e juntas', pz:12} ]},
-  { id:'porcelanato', nome:'Porcelanato / piso', emoji:'⬜', un:'m²', matUnit:75, moUnit:48,
+  { id:'porcelanato', nome:'Porcelanato / piso', emoji:'⬜', un:'m²', matUnit:75, moUnit:48, prodDia:12,
     etapas:[ {nm:'Regularização da base', pz:15}, {nm:'Paginação e assentamento', pz:42}, {nm:'Limpeza grossa', pz:5} ],
     acab:[ {nm:'Recortes (ralos, tomadas, cantos)', pz:12}, {nm:'Rejunte', pz:10}, {nm:'Rodapé', pz:10}, {nm:'Soleiras e peitoris', pz:6} ]},
-  { id:'azulejo', nome:'Azulejo / revest. parede', emoji:'🔲', un:'m²', matUnit:55, moUnit:50,
+  { id:'azulejo', nome:'Azulejo / revest. parede', emoji:'🔲', un:'m²', matUnit:55, moUnit:50, prodDia:10,
     etapas:[ {nm:'Regularização e nível', pz:15}, {nm:'Assentamento das peças', pz:42}, {nm:'Limpeza grossa', pz:5} ],
     acab:[ {nm:'Recortes (registros, tomadas)', pz:12}, {nm:'Arremates em quinas / requadros', pz:10}, {nm:'Rejunte', pz:10}, {nm:'Cantoneiras e acabamento de nichos', pz:6} ]},
-  { id:'pintura', nome:'Pintura (massa + tinta)', emoji:'🎨', un:'m²', matUnit:14, moUnit:18,
+  { id:'pintura', nome:'Pintura (massa + tinta)', emoji:'🎨', un:'m²', matUnit:14, moUnit:18, prodDia:25,
     etapas:[ {nm:'Preparo, lixamento e selador', pz:20}, {nm:'Massa corrida', pz:22}, {nm:'Lixamento da massa', pz:13} ],
     acab:[ {nm:'Demãos de tinta (panos)', pz:25}, {nm:'Recortes (cantos, rodapés, esquadrias)', pz:12}, {nm:'Pintura de portas e batentes', pz:8}, {nm:'Retoques finais', pz:5} ]},
-  { id:'eletrica', nome:'Instalação elétrica', emoji:'💡', un:'ponto', matUnit:55, moUnit:70,
+  { id:'eletrica', nome:'Instalação elétrica', emoji:'💡', un:'ponto', matUnit:55, moUnit:70, prodDia:6,
     etapas:[ {nm:'Eletrodutos e caixas', pz:28}, {nm:'Enfiação dos cabos', pz:22} ],
     acab:[ {nm:'Fechamento e montagem do quadro', pz:22}, {nm:'Tomadas, interruptores e espelhos', pz:15}, {nm:'Luminárias', pz:8}, {nm:'Testes e energização (DR/DPS)', pz:5} ]},
-  { id:'hidraulica', nome:'Instalação hidráulica', emoji:'🚰', un:'ponto', matUnit:70, moUnit:95,
+  { id:'hidraulica', nome:'Instalação hidráulica', emoji:'🚰', un:'ponto', matUnit:70, moUnit:95, prodDia:4,
     etapas:[ {nm:'Tubulação (água fria/esgoto)', pz:33}, {nm:'Colunas e ramais', pz:22} ],
     acab:[ {nm:'Louças e metais (vaso, cuba, registros)', pz:25}, {nm:'Chuveiro / aquecedor', pz:8}, {nm:'Testes de estanqueidade', pz:7}, {nm:'Vedação (silicone) e arremates', pz:5} ]},
-  { id:'forro', nome:'Forro de gesso', emoji:'⬛', un:'m²', matUnit:30, moUnit:35,
+  { id:'forro', nome:'Forro de gesso', emoji:'⬛', un:'m²', matUnit:30, moUnit:35, prodDia:15,
     etapas:[ {nm:'Estrutura e nível', pz:30}, {nm:'Fixação das placas', pz:38} ],
     acab:[ {nm:'Tabicas / sancas', pz:12}, {nm:'Recortes para spots e luminárias', pz:10}, {nm:'Tratamento de juntas e quinas', pz:10} ]},
-  { id:'telhado', nome:'Telhado / cobertura', emoji:'🏠', un:'m²', matUnit:65, moUnit:45,
+  { id:'telhado', nome:'Telhado / cobertura', emoji:'🏠', un:'m²', matUnit:65, moUnit:45, prodDia:18,
     etapas:[ {nm:'Estrutura (madeira/metálica)', pz:35}, {nm:'Ripamento', pz:20}, {nm:'Colocação das telhas', pz:28} ],
     acab:[ {nm:'Cumeeira', pz:7}, {nm:'Rufos e calhas', pz:7}, {nm:'Arremates de beiral e águas', pz:3} ]},
-  { id:'impermeab', nome:'Impermeabilização', emoji:'💧', un:'m²', matUnit:35, moUnit:25,
+  { id:'impermeab', nome:'Impermeabilização', emoji:'💧', un:'m²', matUnit:35, moUnit:25, prodDia:20,
     etapas:[ {nm:'Preparo e regularização', pz:25}, {nm:'Aplicação das demãos', pz:40} ],
     acab:[ {nm:'Reforço de cantos, ralos e tubos', pz:18}, {nm:'Arremates de borda', pz:9}, {nm:'Teste de lâmina d\'água', pz:8} ]},
+  { id:'drywall', nome:'Parede de drywall', emoji:'🧱', un:'m²', matUnit:55, moUnit:40, prodDia:18,
+    etapas:[ {nm:'Guias e montantes', pz:30}, {nm:'Fechamento das placas', pz:35} ],
+    acab:[ {nm:'Recortes (tomadas, portas)', pz:12}, {nm:'Tratamento de juntas e fita', pz:13}, {nm:'Lixamento e acabamento', pz:10} ]},
+  { id:'laminado', nome:'Piso laminado / vinílico', emoji:'🪵', un:'m²', matUnit:70, moUnit:30, prodDia:22,
+    etapas:[ {nm:'Preparo e nivelamento da base', pz:25}, {nm:'Manta e preparo', pz:10}, {nm:'Assentamento das réguas', pz:40} ],
+    acab:[ {nm:'Recortes e arremates', pz:12}, {nm:'Rodapé', pz:8}, {nm:'Soleiras de transição', pz:5} ]},
+  { id:'forropvc', nome:'Forro de PVC', emoji:'⬜', un:'m²', matUnit:45, moUnit:25, prodDia:22,
+    etapas:[ {nm:'Estrutura/perfis e nível', pz:35}, {nm:'Encaixe das lâminas', pz:40} ],
+    acab:[ {nm:'Recortes para luminárias', pz:10}, {nm:'Acabamento (roda-forro)', pz:15} ]},
+  { id:'demolicao', nome:'Demolição de alvenaria', emoji:'🔨', un:'m²', matUnit:0, moUnit:30, prodDia:15,
+    etapas:[ {nm:'Proteção e isolamento', pz:15}, {nm:'Demolição', pz:55} ],
+    acab:[ {nm:'Remoção do entulho', pz:20}, {nm:'Limpeza do local', pz:10} ]},
+  { id:'porta', nome:'Instalação de porta', emoji:'🚪', un:'un', matUnit:350, moUnit:130, prodDia:4,
+    etapas:[ {nm:'Conferência do vão', pz:30}, {nm:'Fixação do batente', pz:30} ],
+    acab:[ {nm:'Folha e dobradiças', pz:20}, {nm:'Fechadura e maçaneta', pz:12}, {nm:'Alizares e ajustes', pz:8} ]},
+  { id:'janela', nome:'Instalação de janela', emoji:'🪟', un:'un', matUnit:550, moUnit:160, prodDia:3,
+    etapas:[ {nm:'Conferência do vão', pz:25}, {nm:'Chumbamento do contramarco', pz:40} ],
+    acab:[ {nm:'Instalação da esquadria', pz:20}, {nm:'Vedação e arremates', pz:10}, {nm:'Testes de abertura', pz:5} ]},
+  { id:'bancada', nome:'Bancada de granito/mármore', emoji:'🪨', un:'m', matUnit:380, moUnit:140, prodDia:6,
+    etapas:[ {nm:'Medição e gabarito', pz:25}, {nm:'Corte e preparo', pz:35} ],
+    acab:[ {nm:'Assentamento e nível', pz:20}, {nm:'Recortes (cuba, cooktop)', pz:12}, {nm:'Rejunte e acabamento', pz:8} ]},
+  { id:'laje', nome:'Laje / concretagem', emoji:'🏗️', un:'m²', matUnit:130, moUnit:70, prodDia:18,
+    etapas:[ {nm:'Formas e escoramento', pz:30}, {nm:'Armação', pz:25}, {nm:'Concretagem', pz:25} ],
+    acab:[ {nm:'Adensamento e nível', pz:10}, {nm:'Cura', pz:10} ]},
+  { id:'fachada', nome:'Revestimento de fachada', emoji:'🏢', un:'m²', matUnit:60, moUnit:55, prodDia:8,
+    etapas:[ {nm:'Preparo e chapisco', pz:20}, {nm:'Assentamento / revestimento', pz:45} ],
+    acab:[ {nm:'Recortes e quinas', pz:15}, {nm:'Rejunte', pz:12}, {nm:'Limpeza', pz:8} ]},
+  { id:'limpeza', nome:'Limpeza pós-obra', emoji:'🧽', un:'m²', matUnit:4, moUnit:9, prodDia:50,
+    etapas:[ {nm:'Remoção de resíduos grossos', pz:35}, {nm:'Limpeza geral', pz:40} ],
+    acab:[ {nm:'Vidros e esquadrias', pz:15}, {nm:'Detalhes finais', pz:10} ]},
 ];
 const SVC = id => SERVICOS.find(s=>s.id===id);
 
@@ -315,41 +345,85 @@ function uid(){ return 'e'+Math.random().toString(36).slice(2,9) }
 let TAB='home', SEL=null;
 
 /* ---------------- motor de cálculo ---------------- */
+function mediana(arr){
+  if(!arr.length) return 0;
+  const a=[...arr].sort((x,y)=>x-y), m=Math.floor(a.length/2);
+  return a.length%2 ? a[m] : (a[m-1]+a[m])/2;
+}
 function calc(e){
   const s = SVC(e.servicoId);
+  const regime = e.regime || 'empreita';
   // escopo: por quantidade informada OU inferido pelo material comprado
   let qtd = e.quantidade||0;
-  if(e.modoEscopo==='material'){ qtd = (e.materialComprado||0)/s.matUnit; }
+  if(e.modoEscopo==='material' && s.matUnit>0){ qtd = (e.materialComprado||0)/s.matUnit; }
   const moRef = qtd * s.moUnit;                 // mão de obra "justa" pela referência
-  const matRef = qtd * s.matUnit;               // material esperado p/ esse escopo
-  const totalMO = (e.valorCombinado>0)? e.valorCombinado : moRef; // valor base p/ liberação
-  // avanço físico ponderado pelas etapas ativas (grosso + acabamentos críticos majorados)
+  const matRef = qtd * s.matUnit;               // material esperado p/ todo o escopo
+  const prod = s.prodDia||0;
+  const diariasEst = prod>0 ? qtd/prod : 0;     // diárias necessárias p/ concluir
+
+  // avanço físico ponderado pelas etapas (grosso + acabamentos críticos majorados)
   const etapas = montarEtapas(e);
   let pf=0; etapas.forEach(st=>{ pf += st.peso*(e.etapas?.[st.key]??0); });
   pf = pf/100;                                  // 0..1
+
+  // ---- TRIANGULAÇÃO: estimativas independentes de % concluído ----
+  const est=[];
+  est.push({k:'etapas', label:'Avanço das etapas', val:pf, det:'checklist ponderado'});
+  if(e.diasTrabalhados>0 && prod>0 && qtd>0){
+    const v=(e.diasTrabalhados*prod)/qtd;
+    est.push({k:'dias', label:'Dias × produtividade', val:v, det:`${e.diasTrabalhados} dia(s) × ${prod} ${s.un}/dia`});
+  }
+  if(e.materialUtilizado>0 && s.matUnit>0 && qtd>0){
+    const v=(e.materialUtilizado/s.matUnit)/qtd;
+    est.push({k:'material', label:'Material aplicado', val:v, det:`${BRL(e.materialUtilizado)} de ${BRL(matRef)} previstos`});
+  }
+  const vals = est.map(x=>clamp(x.val,0,1));
+  const consenso = est.length ? clamp(mediana(vals),0,1) : pf;
+  const diverg = vals.length>1 ? (Math.max(...vals)-Math.min(...vals)) : 0; // dispersão entre métodos
+
+  // material: comprado x aplicado x previsto
+  const matComprado=e.materialComprado||0, matUtil=e.materialUtilizado||0;
+  const matSaldoEstoque = matComprado - matUtil;
+
+  // ---- EMPREITA: valor justo pelo consenso ----
+  const totalMO = (e.valorCombinado>0)? e.valorCombinado : moRef;
   const ret = (e.retencao||0)/100;
-  const liberavel = pf*totalMO*(1-ret);         // pode liberar até aqui (já descontada retenção)
+  const liberavel = consenso*totalMO*(1-ret);
   const jaPago = (e.pagamentos||[]).reduce((a,p)=>a+(+p.valor||0),0);
   const saldo = liberavel - jaPago;
-  const pp = totalMO>0? jaPago/totalMO : 0;      // % financeiro pago
-  const iff = pf>0? pp/pf : (jaPago>0?99:0);     // índice físico-financeiro
-  return {s,qtd,moRef,matRef,totalMO,pf,pp,ret,liberavel,jaPago,saldo,iff,etapas};
+  const pp = totalMO>0? jaPago/totalMO : 0;
+  const iff = consenso>0? pp/consenso : (jaPago>0?99:0);
+  const valorJustoTotal = consenso*moRef;       // quanto a referência justifica pelo executado
+
+  // ---- DIÁRIA: estimativa de diárias e ritmo ----
+  const valorDiaria = e.valorDiaria||0;
+  const diariasTrab = e.diariasTrabalhadas||0;
+  const custoEstDiaria = diariasEst*valorDiaria;          // custo previsto p/ concluir
+  const espPorDias = diariasEst>0 ? diariasTrab/diariasEst : 0; // % que deveria estar pronto
+  const ritmo = espPorDias>0 ? pf/espPorDias : (pf>0?1.5:1); // >1 rápido, <1 lento
+  const projDiarias = pf>0.02 ? diariasTrab/pf : diariasEst; // no ritmo atual, total de diárias
+  const custoProjDiaria = projDiarias*valorDiaria;
+  const gastoDiaria = diariasTrab*valorDiaria;
+
+  return {s,regime,qtd,moRef,matRef,prod,diariasEst,etapas,pf,
+          est,consenso,diverg,matComprado,matUtil,matSaldoEstoque,
+          totalMO,ret,liberavel,jaPago,saldo,pp,iff,valorJustoTotal,
+          valorDiaria,diariasTrab,custoEstDiaria,espPorDias,ritmo,projDiarias,custoProjDiaria,gastoDiaria};
 }
-// avalia um pedido de pagamento X
+// avalia um pedido de pagamento X (empreita) — usa o consenso da triangulação
 function avaliarPedido(e,X){
   const c=calc(e); const tot=c.totalMO;
   const ppApos = tot>0? (c.jaPago+X)/tot : 0;
-  const iffApos = c.pf>0? ppApos/c.pf : 99;
+  const iffApos = c.consenso>0? ppApos/c.consenso : 99;
   let nv,emoji,titulo,txt;
   if(X<=c.saldo+1){ nv='g';emoji='🟢';titulo='Condizente com o executado';
-    txt=`O profissional já entregou ${pct(c.pf)} do serviço. Esse valor está dentro do que foi efetivamente executado.`; }
+    txt=`A triangulação indica ${pct(c.consenso)} de serviço entregue. Esse valor está dentro do que foi efetivamente executado.`; }
   else if(iffApos<=1.20){ nv='y';emoji='🟡';titulo='Pequeno adiantamento';
-    txt=`Pagando esse valor você fica ${pct(iffApos-1)} à frente do trabalho feito. Aceitável como adiantamento pequeno, mas evite repetir.`; }
+    txt=`Pagando esse valor você fica ${pct(iffApos-1)} à frente do trabalho entregue. Aceitável como adiantamento pequeno, mas evite repetir.`; }
   else { nv='r';emoji='🔴';titulo='Acima do executado — risco de abandono';
-    txt=`Você estaria pagando ${pct(ppApos)} da obra com apenas ${pct(c.pf)} feito. Esse é o cenário em que o profissional recebe demais e some nos acabamentos.`; }
-  const justoAgora = Math.max(0, c.pf*c.moRef - c.jaPago); // quanto a referência justifica pagar agora
+    txt=`Você estaria pagando ${pct(ppApos)} da obra com ${pct(c.consenso)} entregue. É o cenário em que o profissional recebe demais e some nos acabamentos.`; }
   const sugestao = Math.max(0, Math.min(X, c.saldo));
-  return {c,X,nv,emoji,titulo,txt,iffApos,ppApos,justoAgora,sugestao};
+  return {c,X,nv,emoji,titulo,txt,iffApos,ppApos,sugestao};
 }
 
 /* ---------------- navegação ---------------- */
@@ -375,6 +449,7 @@ document.addEventListener('click', function(ev){
     case 'addpag': addPag(d.id); break;
     case 'create': createEmp(); break;
     case 'modo': setModo(d.m); break;
+    case 'regime': setRegime(d.r); break;
     case 'close': closeModal(); break;
     case 'viewfoto': viewFoto(d.fid); break;
     case 'delfoto': delFoto(d.fid); break;
@@ -385,12 +460,17 @@ document.addEventListener('click', function(ev){
 });
 document.addEventListener('change', function(ev){
   if(ev.target.id==='m_svc') updEscopoLab();
+  if(ev.target.id==='m_regime_sel') updEscopoLab();
   if(ev.target.classList && ev.target.classList.contains('fotoInput')){
     const f=ev.target.files&&ev.target.files[0];
     if(f) addFoto(ev.target.dataset.id, ev.target.dataset.k, f);
     ev.target.value='';
   }
+  if(ev.target.classList && ev.target.classList.contains('param')){
+    setParam(ev.target.dataset.id, ev.target.dataset.field, +ev.target.value||0);
+  }
 });
+function setParam(id,field,val){ const e=DB.empreitas.find(x=>x.id===id); if(!e)return; e[field]=val; save(); render(); }
 
 /* ---------------- render ---------------- */
 function render(){
@@ -432,27 +512,44 @@ function viewHome(){
   return h;
 }
 function vereditoGeral(c){
+  if(c.regime==='diaria'){
+    if(c.pf>=0.999) return {cls:'b-green',lb:'concluída'};
+    if(c.diariasTrab>0 && c.ritmo<0.85) return {cls:'b-red',lb:'ritmo lento'};
+    if(c.diariasTrab>0 && c.ritmo>1.2) return {cls:'b-green',lb:'ritmo rápido'};
+    return {cls:'b-blue',lb:'diária'};
+  }
   if(c.iff>1.20) return {cls:'b-red',lb:'pagto adiantado'};
   if(c.iff>1.05) return {cls:'b-yellow',lb:'atenção'};
-  if(c.pf>=1) return {cls:'b-green',lb:'concluída'};
+  if(c.consenso>=0.999) return {cls:'b-green',lb:'concluída'};
   return {cls:'b-green',lb:'em dia'};
+}
+// rótulo de ritmo da diária
+function ritmoInfo(c){
+  if(!c.diariasTrab) return {cls:'b-soft',lb:'sem dados', txt:'Informe as diárias trabalhadas para medir o ritmo.'};
+  if(c.ritmo<0.85) return {cls:'b-red',lb:'🐢 Lento', txt:`Entregou ${pct(c.pf)} usando ${c.diariasTrab} diária(s); o esperado era ${pct(c.espPorDias)}.`};
+  if(c.ritmo>1.2) return {cls:'b-green',lb:'🚀 Rápido', txt:`Entregou ${pct(c.pf)} usando ${c.diariasTrab} diária(s) — acima do esperado (${pct(c.espPorDias)}).`};
+  return {cls:'b-yellow',lb:'⚖️ Normal', txt:`Ritmo dentro do esperado para ${c.diariasTrab} diária(s).`};
 }
 
 /* ---------------- relatório consolidado da obra ---------------- */
+function orcItem(c){ // orçamento de mão de obra do item, conforme regime
+  if(c.regime==='diaria') return c.custoEstDiaria>0?c.custoEstDiaria:c.moRef;
+  return c.totalMO;
+}
 function resumoObra(){
   const arr=DB.empreitas.map(e=>({e,c:calc(e)}));
-  const orc=arr.reduce((a,x)=>a+x.c.totalMO,0);
+  arr.forEach(x=>{ x.orc=orcItem(x.c); x.feitoVal=x.c.pf*x.orc; x.falta=Math.max(0,x.orc-x.c.jaPago); });
+  const orc=arr.reduce((a,x)=>a+x.orc,0);
   const pago=arr.reduce((a,x)=>a+x.c.jaPago,0);
-  const liber=arr.reduce((a,x)=>a+x.c.liberavel,0);
-  const saldoLib=arr.reduce((a,x)=>a+Math.max(0,x.c.saldo),0);
-  const fisVal=arr.reduce((a,x)=>a+x.c.pf*x.c.totalMO,0);
+  const saldoLib=arr.reduce((a,x)=>a+(x.c.regime==='empreita'?Math.max(0,x.c.saldo):0),0);
+  const fisVal=arr.reduce((a,x)=>a+x.feitoVal,0);
   const fisGeral=orc>0?fisVal/orc:0;
   const finGeral=orc>0?pago/orc:0;
   const faltaPagar=Math.max(0,orc-pago);
   const faltaExecutar=Math.max(0,orc-fisVal);
-  const risco=arr.filter(x=>x.c.iff>1.20);
+  const risco=arr.filter(x=> x.c.regime==='diaria' ? (x.c.diariasTrab>0&&x.c.ritmo<0.85) : x.c.iff>1.20);
   const concl=arr.filter(x=>x.c.pf>=0.999);
-  return {arr,orc,pago,liber,saldoLib,fisGeral,finGeral,faltaPagar,faltaExecutar,risco,concl,n:arr.length};
+  return {arr,orc,pago,saldoLib,fisGeral,finGeral,faltaPagar,faltaExecutar,risco,concl,n:arr.length};
 }
 
 function viewPainel(){
@@ -462,14 +559,14 @@ function viewPainel(){
     <p class="muted">Cadastre suas empreitas para ver aqui o acompanhamento da obra: quanto já foi pago, quanto falta pagar e quanto falta executar.</p></div>`;
   const over=r.finGeral>r.fisGeral*1.05;
   // por empreita
-  const linhas=r.arr.map(({e,c})=>{
-    const falta=Math.max(0,c.totalMO-c.jaPago);
+  const linhas=r.arr.map(x=>{
+    const e=x.e, c=x.c, falta=x.falta, pagPct=x.orc>0?c.jaPago/x.orc:0;
     const st=vereditoGeral(c);
     return `<div class="item" data-act="open" data-id="${e.id}" style="display:block">
       <div class="spread"><b>${esc(e.nome)}</b><span class="badge ${st.cls}">${st.lb}</span></div>
-      <div class="small muted" style="margin:3px 0 7px">${c.s.emoji} ${c.s.nome}</div>
+      <div class="small muted" style="margin:3px 0 7px">${c.s.emoji} ${c.s.nome} · <span class="tiny">${c.regime}</span></div>
       <div class="bar" style="height:9px"><i class="fill-fis" style="width:${clamp(c.pf*100,0,100)}%"></i></div>
-      <div class="bar" style="height:9px;margin-top:3px"><i class="fill-pay ${c.pp>c.pf*1.05?'over':''}" style="width:${clamp(c.pp*100,0,100)}%"></i></div>
+      <div class="bar" style="height:9px;margin-top:3px"><i class="fill-pay ${pagPct>c.pf*1.05?'over':''}" style="width:${clamp(pagPct*100,0,100)}%"></i></div>
       <div class="spread tiny muted" style="margin-top:6px">
         <span>🔧 ${pct(c.pf)} feito · 💰 ${BRL(c.jaPago)} pago</span>
         <span style="color:var(--text);font-weight:700">falta ${BRL(falta)}</span>
@@ -510,8 +607,8 @@ function viewPainel(){
   </div>
 
   ${r.risco.length?`<div class="card" style="border-color:#5b1a1d">
-    <div class="sec-title" style="color:#ffa3a3">⚠️ Atenção — pagamento adiantado</div>
-    ${r.risco.map(({e})=>`<div class="spread" style="padding:4px 0"><span>${esc(e.nome)}</span><button class="btn sm sec" data-act="open" data-id="${e.id}">ver</button></div>`).join('')}
+    <div class="sec-title" style="color:#ffa3a3">⚠️ Atenção — requer acompanhamento</div>
+    ${r.risco.map(x=>`<div class="spread" style="padding:4px 0"><span>${esc(x.e.nome)} <span class="tiny soft">${x.c.regime==='diaria'?'ritmo lento':'pagamento adiantado'}</span></span><button class="btn sm sec" data-act="open" data-id="${x.e.id}">ver</button></div>`).join('')}
   </div>`:''}
 
   <div class="sec-title" style="margin-top:14px">Por empreita</div>
@@ -561,49 +658,110 @@ function viewDetail(){
   });
   if(!pags) pags=`<div class="tiny muted center" style="padding:6px">Nenhum pagamento liberado ainda.</div>`;
 
+  const inp=(field,lab,ph)=>`<label class="fld" style="margin:6px 0"><span class="lab">${lab}</span><input class="param" data-id="${e.id}" data-field="${field}" type="number" inputmode="decimal" value="${e[field]||''}" placeholder="${ph||'0'}"></label>`;
+  const estBar=(x)=>`<div class="barwrap"><div class="top"><span class="muted">${x.label}</span><b>${pct(Math.min(x.val,1))}${x.val>1?' ⚠️':''}</b></div>
+      <div class="bar"><i class="fill-fis" style="width:${clamp(x.val*100,0,100)}%"></i></div>
+      <div class="tiny soft" style="margin-top:2px">${x.det}</div></div>`;
+
+  // ----- bloco específico do regime -----
+  let regimeCards='';
+  if(c.regime==='diaria'){
+    const ri=ritmoInfo(c);
+    const estouro = c.projDiarias>c.diariasEst*1.1 && c.diariasTrab>0;
+    regimeCards=`
+    <div class="card">
+      <div class="sec-title">Estimativa de diárias</div>
+      <div class="gridkv">
+        <div class="stat"><div class="l">Diárias p/ concluir (ref.)</div><div class="n">${(Math.round(c.diariasEst*10)/10).toLocaleString('pt-BR')}</div></div>
+        <div class="stat"><div class="l">Produtividade</div><div class="n">${c.prod} ${c.s.un}/dia</div></div>
+        <div class="stat"><div class="l">Custo estimado total</div><div class="n">${c.valorDiaria>0?BRL(c.custoEstDiaria):'—'}</div></div>
+        <div class="stat"><div class="l">Já gasto em diárias</div><div class="n">${c.valorDiaria>0?BRL(c.gastoDiaria):'—'}</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="sec-title">Ritmo do trabalhador</div>
+      <div class="barwrap"><div class="top"><span class="muted">📋 Esperado p/ ${c.diariasTrab||0} diária(s)</span><b>${pct(c.espPorDias)}</b></div>
+        <div class="bar"><i class="fill-pay" style="width:${clamp(c.espPorDias*100,0,100)}%"></i></div></div>
+      <div class="barwrap"><div class="top"><span class="muted">🔧 Realmente entregue</span><b>${pct(c.pf)}</b></div>
+        <div class="bar"><i class="fill-fis" style="width:${clamp(c.pf*100,0,100)}%"></i></div></div>
+      <div class="spread" style="margin-top:6px"><span class="badge ${ri.cls}">${ri.lb}</span>
+        <span class="tiny muted">${c.diariasTrab>0?('projeção: ~'+(Math.round(c.projDiarias*10)/10)+' diárias'):''}</span></div>
+      <div class="note" style="margin-top:9px${ri.cls==='b-red'?';border-left-color:var(--red)':''}">${ri.txt}</div>
+      ${estouro?`<div class="note" style="border-left-color:var(--yellow)">⚠️ No ritmo atual, o serviço deve consumir <b>~${Math.round(c.projDiarias*10)/10} diárias</b> (${BRL(c.custoProjDiaria)}) — acima das ${Math.round(c.diariasEst*10)/10} estimadas. Reveja prazo ou produtividade.</div>`:''}
+    </div>
+
+    <div class="card">
+      <div class="sec-title">Parâmetros</div>
+      ${inp('valorDiaria','Valor da diária (R$)','Ex: 150')}
+      ${inp('diariasTrabalhadas','Diárias já trabalhadas','Ex: 3')}
+    </div>`;
+  } else {
+    // EMPREITA — triangulação + parâmetros + financeiro
+    const diverge = c.diverg>0.20 && c.est.length>1;
+    regimeCards=`
+    <div class="card">
+      <div class="sec-title">Parâmetros de avaliação</div>
+      <div class="tiny soft" style="margin-bottom:4px">Quanto mais você preencher, mais robusta fica a triangulação.</div>
+      ${inp('diasTrabalhados','Dias já trabalhados no serviço','Ex: 4')}
+      ${inp('materialComprado','Material comprado (R$)','Ex: 1200')}
+      ${inp('materialUtilizado','Material já aplicado (R$)','Ex: 700')}
+      ${c.matComprado>0?`<div class="note" style="margin-top:4px">📦 Material: ${BRL(c.matUtil)} aplicado de ${BRL(c.matComprado)} comprado · sobra em estoque ${BRL(c.matSaldoEstoque)} · previsto p/ o total ${BRL(c.matRef)}.</div>`:''}
+    </div>
+
+    <div class="card">
+      <div class="sec-title">Triangulação — quanto foi entregue</div>
+      <div class="tiny soft" style="margin-bottom:8px">Métodos independentes; o valor justo sai do <b>consenso</b> (mediana), não de um número só.</div>
+      ${c.est.map(estBar).join('')}
+      <div class="divider"></div>
+      <div class="spread"><span><b>Consenso:</b> ${pct(c.consenso)} entregue</span><span class="badge b-green">justo: ${BRL(c.valorJustoTotal)}</span></div>
+      ${diverge?`<div class="note" style="border-left-color:var(--yellow)">⚠️ Os métodos divergem ${pct(c.diverg)}. Isso costuma indicar algo a conferir (ex.: material aplicado não bate com o avanço declarado).</div>`
+               :(c.est.length>1?`<div class="note">✅ Os métodos concordam — estimativa confiável.</div>`:`<div class="note">Preencha dias e material acima para cruzar mais métodos.</div>`)}
+    </div>
+
+    <div class="card">
+      <div class="sec-title">Entregue × Pago</div>
+      <div class="barwrap">
+        <div class="top"><span class="muted">🔧 Serviço entregue (consenso)</span><b>${pct(c.consenso)}</b></div>
+        <div class="bar"><i class="fill-fis" style="width:${clamp(c.consenso*100,0,100)}%"></i></div>
+      </div>
+      <div class="barwrap">
+        <div class="top"><span class="muted">💰 Já pago</span><b>${pct(c.pp)}</b></div>
+        <div class="bar"><i class="fill-pay ${c.pp>c.consenso*1.05?'over':''}" style="width:${clamp(c.pp*100,0,100)}%"></i></div>
+      </div>
+      <div class="gridkv" style="margin-top:10px">
+        <div class="stat"><div class="l">Mão de obra justa (ref.)</div><div class="n">${BRL(c.moRef)}</div></div>
+        <div class="stat"><div class="l">${e.valorCombinado>0?'Valor combinado':'Base de cálculo'}</div><div class="n">${BRL(c.totalMO)}</div></div>
+        <div class="stat"><div class="l">Liberável até agora</div><div class="n" style="color:var(--brand)">${BRL(c.liberavel)}</div></div>
+        <div class="stat"><div class="l">Já pago</div><div class="n">${BRL(c.jaPago)}</div></div>
+      </div>
+      ${precoBadge}
+    </div>
+
+    <div class="card">
+      <div class="sec-title">Avaliar um pagamento</div>
+      <div class="small muted" style="margin-bottom:8px">O profissional pediu quanto agora?</div>
+      <div class="row">
+        <input id="pedido" type="number" inputmode="numeric" placeholder="R$ 0" style="flex:1">
+        <button class="btn sm" style="white-space:nowrap" data-act="avaliar" data-id="${e.id}">Avaliar</button>
+      </div>
+      <div id="resultado"></div>
+    </div>`;
+  }
+
+  const regimeBadge = c.regime==='diaria' ? `<span class="badge b-blue">diária</span>` : `<span class="badge b-soft">empreita</span>`;
+
   return `
   <button class="back" data-act="go" data-tab="home">‹ Empreitas</button>
   <div class="spread" style="margin-bottom:10px">
-    <div><h2>${esc(e.nome)}</h2><div class="small muted">${c.s.emoji} ${c.s.nome} · ${(Math.round(c.qtd*10)/10).toLocaleString('pt-BR')} ${c.s.un}</div></div>
+    <div><h2>${esc(e.nome)}</h2><div class="small muted">${c.s.emoji} ${c.s.nome} · ${(Math.round(c.qtd*10)/10).toLocaleString('pt-BR')} ${c.s.un} ${regimeBadge}</div></div>
     <button class="btn sm sec" data-act="delemp" data-id="${e.id}">excluir</button>
   </div>
 
-  <div class="card">
-    <div class="sec-title">Físico × Financeiro</div>
-    <div class="barwrap">
-      <div class="top"><span class="muted">🔧 Serviço executado</span><b>${pct(fis)}</b></div>
-      <div class="bar"><i class="fill-fis" style="width:${clamp(fis*100,0,100)}%"></i></div>
-    </div>
-    <div class="barwrap">
-      <div class="top"><span class="muted">💰 Já pago</span><b>${pct(pay)}</b></div>
-      <div class="bar"><i class="fill-pay ${over?'over':''}" style="width:${clamp(pay*100,0,100)}%"></i></div>
-    </div>
-    ${over?`<div class="note" style="border-left-color:var(--red)">⚠️ O pagamento está <b>adiantado</b> em relação ao serviço feito. Segure os próximos repasses até a obra alcançar o financeiro.</div>`:
-            `<div class="note">✅ Pagamento alinhado ao avanço da obra.</div>`}
-  </div>
+  ${regimeCards}
 
   <div class="card">
-    <div class="gridkv">
-      <div class="stat"><div class="l">Mão de obra justa (ref.)</div><div class="n">${BRL(c.moRef)}</div></div>
-      <div class="stat"><div class="l">${e.valorCombinado>0?'Valor combinado':'Base de cálculo'}</div><div class="n">${BRL(c.totalMO)}</div></div>
-      <div class="stat"><div class="l">Liberável até agora</div><div class="n" style="color:var(--brand)">${BRL(c.liberavel)}</div></div>
-      <div class="stat"><div class="l">Já pago</div><div class="n">${BRL(c.jaPago)}</div></div>
-    </div>
-    ${precoBadge}
-  </div>
-
-  <div class="card">
-    <div class="sec-title">Avaliar um pagamento</div>
-    <div class="small muted" style="margin-bottom:8px">O profissional pediu quanto agora?</div>
-    <div class="row">
-      <input id="pedido" type="number" inputmode="numeric" placeholder="R$ 0" style="flex:1">
-      <button class="btn sm" style="white-space:nowrap" data-act="avaliar" data-id="${e.id}">Avaliar</button>
-    </div>
-    <div id="resultado"></div>
-  </div>
-
-  <div class="card">
-    <div class="sec-title">Avanço físico por etapa</div>
+    <div class="sec-title">${c.regime==='diaria'?'Avanço por etapa':'Avanço físico por etapa'}</div>
     <div class="note" style="margin-top:0;margin-bottom:10px">Marque o que <b>realmente</b> já foi feito. Os <b>⭐ acabamentos críticos</b> que você marcou como inclusos têm peso <b>majorado</b> e ficam reservados para o fim — assim o profissional não recebe quase tudo no serviço grosso e some no acabamento.</div>
     ${stages}
   </div>
@@ -649,7 +807,9 @@ function viewManual(){
   const blk=(t,b)=>`<details class="manual"><summary>${t}</summary><div class="body">${b}</div></details>`;
   return `<div class="sec-title">Manual de instruções</div>
   ${blk('🎯 Para que serve','O <b>Empreita Legal</b> ajuda você — que está fazendo uma reforma ou pequena construção e empreitou direto com o profissional — a responder duas perguntas: <b>(1)</b> o valor que estão me pedindo está justo? <b>(2)</b> estou pagando rápido demais a ponto de o profissional sumir antes de terminar?')}
-  ${blk('① Cadastre a empreita','Toque em <b>+</b>, dê um nome (ex: "Reboco da sala"), escolha o serviço e informe o tamanho. Se não souber a metragem, escolha <b>"Por material comprado"</b> e digite quanto gastou de material — o app estima o tamanho sozinho. Se já fechou um preço de mão de obra com o profissional, informe; senão, o app calcula um valor justo pela tabela.')}
+  ${blk('🔀 Empreita ou diária','No cadastro você escolhe o <b>regime</b>. <b>Empreita</b> = preço fechado: o app avalia se o valor pedido é justo. <b>Diária</b> = pago por dia: o app estima quantas diárias o serviço exige (pela produtividade dos índices) e mede se o trabalhador está em ritmo <b>lento, normal ou rápido</b>, projetando quantas diárias faltam.')}
+  ${blk('🎯 Triangulação (empreita)','Em vez de um número só, o app cruza métodos independentes para estimar quanto foi realmente entregue: <b>(1)</b> avanço das etapas, <b>(2)</b> dias trabalhados × produtividade e <b>(3)</b> material aplicado ÷ consumo. O valor justo sai do <b>consenso</b> (mediana). Se os métodos divergirem muito, o app alerta — costuma indicar algo a conferir.')}
+  ${blk('① Cadastre a empreita','Toque em <b>+</b>, escolha o regime, dê um nome (ex: "Reboco da sala"), escolha o serviço e informe o tamanho. Se não souber a metragem, escolha <b>"Por material comprado"</b> e digite quanto gastou de material — o app estima o tamanho sozinho. Se já fechou um preço de mão de obra com o profissional, informe; senão, o app calcula um valor justo pela tabela.')}
   ${blk('② Para que serve o material','Como em geral é você quem compra o material, o app usa o quanto você gastou para descobrir o tamanho do serviço e, pela <b>proporção material × mão de obra</b> das tabelas oficiais, estimar quanto a mão de obra deveria custar. Não precisa cadastrar prego, cola e parafuso: o app avalia pelo <b>item de maior representatividade</b> (o material principal daquele serviço).')}
   ${blk('③ Informe os acabamentos críticos','Ao cadastrar, o app pergunta o que está <b>incluso</b> na empreita (ex: no porcelanato — rodapé, soleiras, rejunte; na elétrica — fechamento de quadro, louças). Marque só o que o profissional realmente vai fazer. Cada item marcado ganha <b>peso extra</b> e fica reservado para o fim. Isso <b>minora</b> o quanto é liberado durante o serviço grosso e <b>majora</b> o que sobra para o final difícil.')}
   ${blk('④ Marque o avanço físico','Cada serviço é dividido em <b>Execução</b> (o grosso) e <b>⭐ Acabamentos críticos</b>. Marque honestamente o que já foi feito. Como os acabamentos valem mais, o profissional só recebe o grosso do dinheiro quando rodapé, rejunte, quadro e louças estiverem prontos — não dá para fazer o rápido, receber e sumir.')}
@@ -698,8 +858,13 @@ function openNew(){
   const opts=SERVICOS.map(s=>`<option value="${s.id}">${s.emoji} ${s.nome} (${s.un})</option>`).join('');
   showModal(`
     <h2 style="margin-bottom:4px">Nova empreita</h2>
-    <p class="small muted" style="margin-top:0">Preencha o essencial. Você ajusta o avanço depois.</p>
-    <label class="fld"><span class="lab">Nome da empreita</span><input id="m_nome" placeholder="Ex: Reboco da área de serviço"></label>
+    <p class="small muted" style="margin-top:0">Escolha o regime e preencha o essencial.</p>
+    <label class="fld" style="margin-bottom:4px"><span class="lab">Regime de contratação</span></label>
+    <div class="seg" id="m_regime">
+      <button class="on" data-r="empreita" data-act="regime">Empreita (preço fechado)</button>
+      <button data-r="diaria" data-act="regime">Diária</button>
+    </div>
+    <label class="fld"><span class="lab">Nome</span><input id="m_nome" placeholder="Ex: Reboco da área de serviço"></label>
     <label class="fld"><span class="lab">Serviço</span><select id="m_svc">${opts}</select></label>
     <label class="fld"><span class="lab">Como informar o tamanho?</span></label>
     <div class="seg" id="m_modo">
@@ -708,23 +873,31 @@ function openNew(){
     </div>
     <label class="fld" id="m_qtd_w"><span class="lab" id="m_qtd_l">Quantidade (m²)</span><input id="m_qtd" type="number" inputmode="decimal" placeholder="Ex: 40"></label>
     <label class="fld" id="m_mat_w" style="display:none"><span class="lab">Total gasto em material (R$)</span><input id="m_mat" type="number" inputmode="decimal" placeholder="Ex: 1200"></label>
-    <label class="fld"><span class="lab">Valor de mão de obra já combinado (opcional)</span><input id="m_comb" type="number" inputmode="decimal" placeholder="deixe vazio p/ o app estimar"></label>
+    <label class="fld" id="m_comb_w"><span class="lab">Valor de mão de obra já combinado (opcional)</span><input id="m_comb" type="number" inputmode="decimal" placeholder="deixe vazio p/ o app estimar"></label>
+    <label class="fld" id="m_diaria_w" style="display:none"><span class="lab">Valor da diária (R$)</span><input id="m_diaria" type="number" inputmode="decimal" placeholder="Ex: 150"></label>
     <div class="fld">
-      <span class="lab">⭐ Acabamentos críticos — o que está incluso na empreita?</span>
+      <span class="lab">⭐ Acabamentos críticos — o que está incluso?</span>
       <div class="tiny soft" style="margin:-2px 0 8px">Marque só o que o profissional vai fazer. O que estiver marcado ganha peso extra e fica reservado para o fim.</div>
       <div id="m_acab" class="pill-list"></div>
     </div>
-    <label class="fld"><span class="lab">Reter para o final (%)</span><input id="m_ret" type="number" inputmode="decimal" value="5"></label>
+    <label class="fld" id="m_ret_w"><span class="lab">Reter para o final (%)</span><input id="m_ret" type="number" inputmode="decimal" value="5"></label>
     <div class="row" style="margin-top:8px">
       <button class="btn sec" data-act="close">Cancelar</button>
       <button class="btn" data-act="create">Criar</button>
     </div>`);
-  window._modo='quantidade'; updEscopoLab();
+  window._modo='quantidade'; window._regime='empreita'; updEscopoLab();
 }
 function setModo(m){ window._modo=m;
   document.querySelectorAll('#m_modo button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
   document.getElementById('m_qtd_w').style.display = m==='quantidade'?'block':'none';
   document.getElementById('m_mat_w').style.display = m==='material'?'block':'none';
+}
+function setRegime(r){ window._regime=r;
+  document.querySelectorAll('#m_regime button').forEach(b=>b.classList.toggle('on',b.dataset.r===r));
+  const emp=r==='empreita';
+  document.getElementById('m_comb_w').style.display = emp?'block':'none';
+  document.getElementById('m_ret_w').style.display = emp?'block':'none';
+  document.getElementById('m_diaria_w').style.display = emp?'none':'block';
 }
 function updEscopoLab(){
   const s=SVC(document.getElementById('m_svc').value);
@@ -742,10 +915,14 @@ function createEmp(){
   const servicoId=document.getElementById('m_svc').value;
   const modo=window._modo;
   const acabInclusos=[...document.querySelectorAll('#m_acab input:checked')].map(c=>+c.dataset.i);
-  const e={ id:uid(), nome, servicoId, modoEscopo:modo,
+  const regime=window._regime||'empreita';
+  const e={ id:uid(), nome, servicoId, regime, modoEscopo:modo,
     quantidade:+document.getElementById('m_qtd').value||0,
     materialComprado:+document.getElementById('m_mat').value||0,
+    materialUtilizado:0, diasTrabalhados:0,
     valorCombinado:+document.getElementById('m_comb').value||0,
+    valorDiaria:+document.getElementById('m_diaria').value||0,
+    diariasTrabalhadas:0,
     retencao:+document.getElementById('m_ret').value||0,
     acabInclusos,
     etapas:{}, pagamentos:[] };
@@ -780,11 +957,15 @@ function closeModal(){ const m=document.getElementById('modalbg'); if(m)m.remove
 
 /* ---- exemplo ---- */
 function seed(){
-  const e={ id:uid(), nome:'Reboco da sala (exemplo)', servicoId:'reboco', modoEscopo:'quantidade',
-    quantidade:45, materialComprado:0, valorCombinado:1600, retencao:5,
+  const e1={ id:uid(), nome:'Reboco da sala (empreita)', servicoId:'reboco', regime:'empreita', modoEscopo:'quantidade',
+    quantidade:45, materialComprado:760, materialUtilizado:520, diasTrabalhados:3, valorCombinado:1600, valorDiaria:0, diariasTrabalhadas:0, retencao:5,
     acabInclusos:[0,1,2],
     etapas:{b0:1,b1:1,b2:1,a0:0.5,a1:0,a2:0}, pagamentos:[{valor:900,obs:'',data:'1ª semana'}] };
-  DB.empreitas.unshift(e); save(); openEmp(e.id);
+  const e2={ id:uid(), nome:'Piso porcelanato (diária)', servicoId:'porcelanato', regime:'diaria', modoEscopo:'quantidade',
+    quantidade:30, materialComprado:0, materialUtilizado:0, diasTrabalhados:0, valorCombinado:0, valorDiaria:160, diariasTrabalhadas:2, retencao:0,
+    acabInclusos:[0,1,2,3],
+    etapas:{b0:1,b1:0.5}, pagamentos:[{valor:320,obs:'',data:'2 diárias'}] };
+  DB.empreitas.unshift(e2,e1); save(); openEmp(e1.id);
 }
 function esc(s){ return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 
@@ -918,14 +1099,14 @@ function exportarRelatorioObra(){
   const d=new Date();
   const dataStr=d.toLocaleDateString('pt-BR')+' '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
   const css=`font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#1e293b`;
-  const linhas=r.arr.map(({e,c})=>{
-    const falta=Math.max(0,c.totalMO-c.jaPago);
+  const linhas=r.arr.map(x=>{
+    const e=x.e, c=x.c;
     return `<tr>
-      <td style="padding:5px 8px">${esc(e.nome)}<div style="font-size:8pt;color:#94a3b8">${c.s.nome}</div></td>
+      <td style="padding:5px 8px">${esc(e.nome)}<div style="font-size:8pt;color:#94a3b8">${c.s.nome} · ${c.regime}</div></td>
       <td style="text-align:center">${pct(c.pf)}</td>
-      <td style="text-align:right">${BRL(c.totalMO)}</td>
+      <td style="text-align:right">${BRL(x.orc)}</td>
       <td style="text-align:right">${BRL(c.jaPago)}</td>
-      <td style="text-align:right;font-weight:700">${BRL(falta)}</td></tr>`;
+      <td style="text-align:right;font-weight:700">${BRL(x.falta)}</td></tr>`;
   }).join('');
   const box=document.getElementById('printarea');
   box.innerHTML=`<div style="${css};padding:18px">

@@ -18,6 +18,19 @@ O Empreita Legal ataca os dois problemas usando **proporção material × mão d
 
 ## 2. Como o app pensa (a lógica por trás)
 
+### Regimes: empreita ou diária
+No cadastro você escolhe o **regime** de contratação:
+- **Empreita** (preço fechado): o app avalia se o valor pedido é justo.
+- **Diária** (pago por dia): o app **estima quantas diárias** o serviço exige (pela produtividade dos índices) e mede se o trabalhador está em **ritmo lento, normal ou rápido**, projetando quantas diárias ainda faltam e o custo final.
+
+### Triangulação do valor justo (empreita)
+Em vez de um valor único, o app cruza **métodos independentes** e usa o **consenso** (mediana):
+1. **Avanço das etapas** (checklist ponderado);
+2. **Dias trabalhados × produtividade** (índices oficiais → quanto deveria estar pronto);
+3. **Material aplicado ÷ consumo** (quanto de área o material gasto cobre).
+
+Se os três concordam, a estimativa é confiável; se divergem muito, o app **alerta** — costuma revelar algo a conferir (ex.: material aplicado não bate com o avanço declarado). O catálogo traz **mais de 20 serviços**, cada um com sua produtividade (un/dia).
+
 ### a) Avaliação do preço justo
 Cada serviço tem, nas tabelas oficiais, um custo de **material** e um custo de **mão de obra** por unidade (m², ponto, etc.). A razão entre eles é estável:
 

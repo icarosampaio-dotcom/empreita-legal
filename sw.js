@@ -1,7 +1,7 @@
 /* Empreita Legal — service worker
    - HTML/navegação: network-first (sempre pega a versão nova quando online; cai p/ cache offline)
    - demais assets: stale-while-revalidate (rápido e se atualiza em segundo plano) */
-const CACHE = 'empreita-legal-v2';
+const CACHE = 'empreita-legal-v3';
 const ASSETS = [
   './',
   './index.html',
