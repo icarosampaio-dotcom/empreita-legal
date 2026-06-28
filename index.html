@@ -168,6 +168,19 @@
   .addfoto span{font-size:.55rem;letter-spacing:.3px}
   .imgbig{width:100%;border-radius:12px;display:block;max-height:62vh;object-fit:contain;background:#000}
 
+  /* página de acesso (gate) */
+  #gate{position:fixed;inset:0;z-index:100;background:linear-gradient(160deg,#0f766e,#06201d 72%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center}
+  #gate.hidden{display:none}
+  #gate .glogo{width:74px;height:74px;border-radius:19px;background:#14b8a6;color:#04201d;display:grid;place-items:center;font-size:44px;font-weight:900;box-shadow:0 10px 34px rgba(20,184,166,.5);margin-bottom:18px}
+  #gate h1{color:#fff;font-size:1.75rem;margin-bottom:4px}
+  #gate .gsub{color:#bfeee7;font-size:.92rem;margin-bottom:26px;max-width:300px}
+  #gate .gcard{width:100%;max-width:330px}
+  #gate input{text-align:center;font-size:1.05rem;padding:14px}
+  #gate .gerr{color:#fecaca;font-size:.85rem;margin-top:10px;min-height:18px}
+  #gate .gfoot{color:#6fbcb2;font-size:.72rem;margin-top:24px}
+  @keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+  #gate.shake .gcard{animation:shake .32s}
+
   /* área de impressão do acerto (PDF) — oculta na tela, visível só ao imprimir */
   #printarea{display:none}
   @media print{
@@ -178,6 +191,19 @@
 </style>
 </head>
 <body>
+<div id="gate">
+  <div class="glogo">✓</div>
+  <h1>Empreita Legal</h1>
+  <div class="gsub">Acesso restrito. Digite a senha para entrar.</div>
+  <div class="gcard">
+    <input id="gpass" type="password" placeholder="Senha" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <div style="height:10px"></div>
+    <button class="btn" id="gbtn">Entrar</button>
+    <div class="gerr" id="gerr"></div>
+  </div>
+  <div class="gfoot">o preço justo da sua obra, sem achismo</div>
+</div>
+
 <header>
   <div class="brand">
     <div class="logo">✓</div>
@@ -354,6 +380,7 @@ document.addEventListener('click', function(ev){
     case 'delfoto': delFoto(d.fid); break;
     case 'exportar': exportarAcerto(d.id); break;
     case 'exportobra': exportarRelatorioObra(); break;
+    case 'logout': logout(); break;
   }
 });
 document.addEventListener('change', function(ev){
@@ -636,7 +663,9 @@ function viewManual(){
   <div style="height:8px"></div>
   <button class="btn ghost" data-act="seed">Carregar empreita de exemplo</button>
   <div style="height:8px"></div>
-  <button class="btn sec" data-act="wipe">Apagar todos os dados do app</button>`;
+  <button class="btn sec" data-act="wipe">Apagar todos os dados do app</button>
+  <div style="height:8px"></div>
+  <button class="btn sec" data-act="logout">🔒 Sair (bloquear acesso)</button>`;
 }
 
 /* ---------------- ações ---------------- */
@@ -926,8 +955,36 @@ function exportarRelatorioObra(){
   setTimeout(()=>window.print(), 60);
 }
 
+/* ================= PÁGINA DE ACESSO (gate) ================= */
+const GATE_HASH='7be9198adc7b2fbc304ec6b8a4972a1485869f61dc7899fc55f920d1f3103db3';
+const AUTHKEY='empreita-legal:auth';
+async function sha256(str){
+  if(window.crypto && crypto.subtle){
+    const buf=await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+    return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  }
+  return null;
+}
+function unlock(){ const g=document.getElementById('gate'); if(g) g.classList.add('hidden'); }
+async function tryLogin(){
+  const inp=document.getElementById('gpass'), err=document.getElementById('gerr'), g=document.getElementById('gate');
+  const h=await sha256(inp.value.trim());
+  if(h===null){ err.textContent='Abra pelo link (https) para validar a senha.'; return; }
+  if(h===GATE_HASH){ try{localStorage.setItem(AUTHKEY,'ok')}catch(e){} unlock(); }
+  else { err.textContent='Senha incorreta.'; g.classList.add('shake'); setTimeout(()=>g.classList.remove('shake'),340); inp.select(); }
+}
+function logout(){ try{localStorage.removeItem(AUTHKEY)}catch(e){} location.reload(); }
+function gateInit(){
+  let authed=false; try{ authed=localStorage.getItem(AUTHKEY)==='ok'; }catch(e){}
+  if(authed){ unlock(); return; }
+  const btn=document.getElementById('gbtn'), inp=document.getElementById('gpass');
+  if(btn) btn.addEventListener('click', tryLogin);
+  if(inp){ inp.addEventListener('keydown', e=>{ if(e.key==='Enter') tryLogin(); }); setTimeout(()=>inp.focus(),100); }
+}
+
 /* ---------------- init ---------------- */
 (function init(){
+  gateInit();
   const pa=document.createElement('div'); pa.id='printarea'; document.body.appendChild(pa);
   render();
   loadPhotos();
